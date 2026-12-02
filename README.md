@@ -2,6 +2,10 @@
 
 [![npm](https://img.shields.io/npm/v/evds-mcp-server)](https://www.npmjs.com/package/evds-mcp-server) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[![evds-mcp-server MCP server](https://glama.ai/mcp/servers/denizcakiroglu322/evds-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/denizcakiroglu322/evds-mcp-server)
+
+On [Glama](https://glama.ai/mcp/servers/denizcakiroglu322/evds-mcp-server) you can browse the tools, check the quality score and try the server online with MCP Inspector before installing it.
+
 **English:** An MCP server that gives Claude and other LLM clients live, source-cited Turkish economic data from the central bank's EVDS service: inflation, exchange rates, the policy rate, trade and growth. Each of the 6 tools is locked to a verified EVDS series, so the model can't pick the wrong series or mix nominal and real values. You need a free EVDS API key.
 
 ```bash
