@@ -1,5 +1,15 @@
 # evds-mcp-server
 
+[![npm](https://img.shields.io/npm/v/evds-mcp-server)](https://www.npmjs.com/package/evds-mcp-server) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**English:** An MCP server that gives Claude and other LLM clients live, source-cited Turkish economic data from the central bank's EVDS service: inflation, exchange rates, the policy rate, trade and growth. Each of the 6 tools is locked to a verified EVDS series, so the model can't pick the wrong series or mix nominal and real values. You need a free EVDS API key.
+
+```bash
+claude mcp add evds --env EVDS_API_KEY=your_key -- npx -y evds-mcp-server
+```
+
+---
+
 Türkiye ekonomik verisini (**TCMB EVDS**) bir LLM'in güvenle çağırabileceği,
 **curated** araçlar olarak sunan bir [MCP](https://modelcontextprotocol.io) server'ı.
 
@@ -60,8 +70,16 @@ Her araç (compare hariç) aynı zarfı döndürür:
 
 Gereksinim: **Node.js ≥ 20**.
 
+En kolay yol npm paketi; kurulum gerekmez, `npx` ile çalışır:
+
 ```bash
-git clone <repo-url> evds-mcp-server
+npx -y evds-mcp-server --help
+```
+
+Kaynaktan derlemek isterseniz:
+
+```bash
+git clone https://github.com/denizcakiroglu322/evds-mcp-server.git evds-mcp-server
 cd evds-mcp-server
 npm install
 npm run build        # dist/index.js üretir
@@ -111,6 +129,20 @@ yazabilirsiniz.
 {
   "mcpServers": {
     "evds": {
+      "command": "npx",
+      "args": ["-y", "evds-mcp-server"],
+      "env": { "EVDS_API_KEY": "sizin_anahtarınız" }
+    }
+  }
+}
+```
+
+Kaynaktan derlediyseniz `npx` yerine `node` kullanın:
+
+```jsonc
+{
+  "mcpServers": {
+    "evds": {
       "command": "node",
       "args": ["/MUTLAK/YOL/evds-mcp-server/dist/index.js"],
       "env": { "EVDS_API_KEY": "sizin_anahtarınız" }
@@ -125,7 +157,7 @@ Claude Desktop'ı yeniden başlatın. `/MUTLAK/YOL`'u kendi yolunuzla değiştir
 ### Claude Code (CLI)
 
 ```bash
-claude mcp add evds --env EVDS_API_KEY=sizin_anahtarınız -- node /MUTLAK/YOL/evds-mcp-server/dist/index.js
+claude mcp add evds --env EVDS_API_KEY=sizin_anahtarınız -- npx -y evds-mcp-server
 ```
 
 ### Manuel stdio çalıştırma

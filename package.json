@@ -2,6 +2,7 @@
   "name": "evds-mcp-server",
   "version": "0.1.0",
   "description": "MCP server exposing Türkiye economic data (TCMB EVDS) as curated, source-cited tools for LLMs.",
+  "mcpName": "io.github.denizcakiroglu322/evds-mcp-server",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -18,7 +19,8 @@
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
     "verify": "tsx scripts/verify.ts",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
@@ -33,6 +35,14 @@
   ],
   "author": "Deniz Çakıroğlu",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/denizcakiroglu322/evds-mcp-server.git"
+  },
+  "homepage": "https://github.com/denizcakiroglu322/evds-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/denizcakiroglu322/evds-mcp-server/issues"
+  },
   "engines": {
     "node": ">=20"
   },

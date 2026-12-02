@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.denizcakiroglu322/evds-mcp-server",
+  "description": "Türkiye economic data from TCMB EVDS: inflation, FX, policy rate, trade and growth.",
+  "repository": {
+    "url": "https://github.com/denizcakiroglu322/evds-mcp-server",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "evds-mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EVDS_API_KEY",
+          "description": "Your free TCMB EVDS API key (evds3.tcmb.gov.tr, Profile > API Key)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
